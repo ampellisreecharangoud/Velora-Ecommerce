@@ -1,0 +1,159 @@
+@import 'tailwindcss';
+
+/* ---------- Design system ----------
+   Each colour becomes a set of Tailwind classes. For example,
+   --color-accent creates bg-accent, text-accent, and border-accent. */
+@theme {
+  --font-sans: 'Albert Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Jost Variable', 'Albert Sans Variable', ui-sans-serif, sans-serif;
+
+  --color-ink: #111111; /* primary */
+  --color-body: #222222; /* text */
+  --color-muted: #666666;
+  --color-mist: #f5f5f5; /* secondary */
+  --color-line: #e2e2e2;
+  --color-field: #8a8a8a;
+  --color-accent: #c5a47e;
+  --color-accent-deep: #76572f; /* accent, dark enough for small text */
+  --color-danger: #b42318;
+  --color-success: #1f7a4d;
+}
+
+@layer base {
+  body {
+    @apply min-h-dvh bg-white font-sans text-body antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-ink;
+  }
+
+  button {
+    @apply cursor-pointer disabled:cursor-not-allowed;
+  }
+
+  /* A clear outline for people who move around with the keyboard. */
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  /* Stop the page behind an open menu from scrolling. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* ---------- Reusable styles ---------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10;
+  }
+
+  .section-title {
+    @apply text-3xl font-medium tracking-tight sm:text-4xl;
+  }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 border border-transparent px-6 text-sm font-semibold transition-colors;
+  }
+
+  .btn-small {
+    @apply min-h-11 px-2 text-[0.8125rem];
+  }
+
+  .btn-primary {
+    @apply bg-ink text-white hover:bg-[#3a3a3a] disabled:bg-muted;
+  }
+
+  .btn-outline {
+    @apply border-ink bg-white text-ink hover:bg-ink hover:text-white;
+  }
+
+  .btn-accent {
+    @apply bg-accent text-ink hover:bg-[#b48f65];
+  }
+
+  .icon-btn {
+    @apply relative inline-flex size-11 shrink-0 items-center justify-center text-ink transition-colors hover:text-accent-deep;
+  }
+
+  .text-link {
+    @apply font-semibold text-ink underline decoration-accent decoration-2 underline-offset-4 transition-colors hover:text-accent-deep;
+  }
+
+  /* 16px text stops iPhones from zooming in on a focused field. */
+  .field {
+    @apply min-h-12 w-full border border-field bg-white px-3.5 text-base text-ink transition-colors placeholder:text-muted hover:border-ink;
+  }
+
+  .field[aria-invalid='true'] {
+    @apply border-danger;
+  }
+
+  /* The discount tag: a ribbon end cut into the shape of the VELORA "V". */
+  .v-tag {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 0.75rem), 0 100%);
+  }
+}
+
+/* ---------- Motion ---------- */
+.skeleton {
+  background: linear-gradient(100deg, #f0f0f0 40%, #fafafa 50%, #f0f0f0 60%) 0 0 / 250% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.toast {
+  animation: rise 200ms ease-out;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.drawer[open] {
+  animation: slide 220ms ease-out;
+}
+
+.drawer-left {
+  --from: -100%;
+}
+
+.drawer-right {
+  --from: 100%;
+}
+
+.drawer::backdrop {
+  background-color: rgb(17 17 17 / 0.5);
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(var(--from));
+  }
+}
+
+/* Respect the "reduce motion" setting on the user's device. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
